@@ -1,0 +1,13 @@
+{
+  "name": "HTML to Figma",
+  "id": "html-to-figma-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["http://localhost:8787"],
+    "reasoning": "Fala com o servidor de captura que roda na própria máquina."
+  }
+}

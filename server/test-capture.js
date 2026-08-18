@@ -1,0 +1,20 @@
+const { capture } = require('./capture');
+const url = process.argv[2] || 'https://example.com';
+console.log('capturando:', url);
+const t = Date.now();
+capture(url, { width: 1440 }).then((d) => {
+  const count = (n) => 1 + (n.children || []).reduce((a, c) => a + count(c), 0);
+  const texts = (n) => (n.tag === '#text' ? 1 : 0) + (n.children || []).reduce((a, c) => a + texts(c), 0);
+  const depth = (n) => 1 + Math.max(0, ...(n.children || []).map(depth));
+  console.log('tempo        :', ((Date.now() - t) / 1000).toFixed(1) + 's');
+  console.log('titulo       :', d.title);
+  console.log('dimensoes    :', d.width + ' x ' + d.height);
+  console.log('nos totais   :', count(d.tree));
+  console.log('textos       :', texts(d.tree));
+  console.log('profundidade :', depth(d.tree));
+  console.log('imagens      :', Object.keys(d.imageData).length);
+  console.log('rasterizados :', Object.keys(d.snapshots).length);
+  const json = JSON.stringify(d);
+  console.log('payload      :', (json.length / 1024 / 1024).toFixed(2) + ' MB');
+  require('fs').writeFileSync('/tmp/capture.json', json);
+}).catch((e) => console.error('FALHOU:', e.message));
